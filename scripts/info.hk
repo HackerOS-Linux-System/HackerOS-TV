@@ -1,10 +1,21 @@
-// curl
-// apt
+[metadata]
+-> name    => hackeros-tv
+-> version => 0.2.0
+-> authors => HackerOS Team
+-> license => see upstream
+-> tags    => "hackeros"
+-> bins.HackerOS-TV => "bin/HackerOS-TV"
 
-^> apt install -y cage
-^> curl -L -o /usr/bin/HackerOS-TV "https://github.com/HackerOS-Linux-System/HackerOS-TV/releases/download/v0.2/HackerOS-TV" && sudo chmod +x /usr/bin/HackerOS-TV
-^> curl -L -o /usr/share/applications/HackerOS-TV.desktop "https://raw.githubusercontent.com/HackerOS-Linux-System/HackerOS-TV/main/desktop/HackerOS-TV.desktop"
-^> curl -L -o /usr/share/wayland-sessions/HackerOS-TV.desktop "https://raw.githubusercontent.com/HackerOS-Linux-System/HackerOS-TV/main/desktop/HackerOS-TV-Session.desktop"
-^> curl -L "https://raw.githubusercontent.com/HackerOS-Linux-System/HackerOS-TV/main/wrapper/streambox" -o /usr/bin/streambox
-^> chmod a+x /usr/bin/HackerOS-TV
-^> chmod a+x /usr/bin/streambox
+[description]
+-> summary => Sesja HackerOS TV
+
+[specs]
+-> arch => x86_64
+
+[sandbox]
+-> disabled => true
+
+[recipe]
+-> asset.n1 => "https://github.com/HackerOS-Linux-System/HackerOS-TV/releases/download/v0.2/HackerOS-TV 472c276fb04b7bc635b710e6879b418eea2a693bfbfb30e54b05695f3f779c67 bin/HackerOS-TV"
+-> apt => "cage"
+-> session.a => "HackerOS_TV cage -d bin/HackerOS-TV"
