@@ -2,12 +2,13 @@
 -> name    => hackeros-tv
 -> version => 0.2.0
 -> authors => HackerOS Team
--> license => see upstream
--> tags    => "hackeros"
+-> license => BSD-3-Clause
+-> tags    => "tv, session, streaming, hackeros"
 -> bins.HackerOS-TV => "bin/HackerOS-TV"
 
 [description]
 -> summary => Sesja HackerOS TV
+-> long    => Sesja streamingowa w stylu Google TV uruchamiana w kompozytorze cage.
 
 [specs]
 -> arch => x86_64
@@ -18,4 +19,5 @@
 [recipe]
 -> asset.n1 => "https://github.com/HackerOS-Linux-System/HackerOS-TV/releases/download/v0.2/HackerOS-TV 472c276fb04b7bc635b710e6879b418eea2a693bfbfb30e54b05695f3f779c67 bin/HackerOS-TV"
 -> apt => "cage"
+-> dnf => "cage"
 -> session.a => "HackerOS_TV cage -d bin/HackerOS-TV"
